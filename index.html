@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내가 바라는 나 (The Future Me)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Jua, Noto Sans KR, Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Poppins', sans-serif;
+    }
+    .font-cute {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(253, 230, 138, 0.2); /* amber-200/20 */
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #fbcfe8; /* pink-200 */
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #f472b6; /* pink-400 */
+    }
+    .dark .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.5);
+    }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #64748b;
+    }
+
+    /* 3D Flip Card CSS */
+    .flip-container {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      display: grid;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* 좀 더 통통 튀는 바운스 효과 */
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      grid-area: 1 / 1 / 2 / 2;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      width: 100%;
+      height: 100%;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 반짝이 애니메이션 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-amber-50/50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Header -->
+  <header class="bg-white/80 backdrop-blur-md dark:bg-slate-800/80 shadow-sm border-b-2 border-pink-100 dark:border-slate-700 sticky top-0 z-40 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-gradient-to-br from-pink-400 to-violet-500 text-white p-2.5 rounded-2xl shadow-lg shadow-pink-200 dark:shadow-none animate-float transform rotate-3">
+          <i data-lucide="star" class="w-6 h-6 fill-yellow-300 text-yellow-300"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 font-cute">
+            내가 바라는 나 
+            <span class="text-pink-600 dark:text-pink-400 font-extrabold text-sm font-mono bg-pink-50 dark:bg-pink-950/50 px-3 py-1 rounded-full border border-pink-200 dark:border-pink-800 shadow-sm">
+              ✨ The Future Me ✨
+            </span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">초등학교 6학년 비교급 & 다짐 표현 학습 플래시카드</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2.5 rounded-2xl bg-amber-100 text-amber-600 hover:bg-amber-200 dark:bg-slate-700 dark:text-amber-300 dark:hover:bg-slate-600 transition-all shadow-sm" title="화면 테마 변경">
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5 hidden fill-current"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5 fill-current"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- Left Panel: 1단계 Goal 찾기 (Lg: 7 cols) -->
+    <section class="lg:col-span-7 flex flex-col space-y-4">
+      <!-- Search & Filter Card -->
+      <div class="bg-white dark:bg-slate-800 p-5 rounded-[2rem] shadow-sm border-2 border-pink-50 dark:border-slate-700/50 transition-colors relative overflow-hidden">
+        <!-- Decoration background -->
+        <div class="absolute -right-6 -top-6 w-24 h-24 bg-pink-100 dark:bg-pink-900/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-6 -bottom-6 w-24 h-24 bg-violet-100 dark:bg-violet-900/20 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center space-x-2 mb-3 relative z-10">
+          <span class="w-8 h-8 bg-pink-100 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 rounded-full flex items-center justify-center text-sm font-bold shadow-sm">1</span>
+          <h2 class="text-lg font-bold text-slate-800 dark:text-white font-cute tracking-wide">어떤 모습이 되고 싶나요? (Goal)</h2>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 relative z-10 bg-slate-50 dark:bg-slate-700/50 inline-block px-3 py-1.5 rounded-full">👆 카드를 콕! 누르면 영어 발음이 나와요 🎶</p>
+        
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mb-4 relative z-10" id="categoryFilters">
+          <!-- JS로 동적 생성 -->
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative z-10">
+          <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-pink-400 font-bold"></i>
+          <input type="text" id="searchInput" placeholder="원하는 단어를 검색해 보세요 (예: 똑똑한, 용감한)..." class="w-full pl-11 pr-4 py-3 rounded-2xl border-2 border-pink-100 dark:border-slate-600 bg-pink-50/30 dark:bg-slate-700 focus:outline-none focus:border-pink-400 focus:ring-4 focus:ring-pink-100 dark:focus:ring-pink-900/30 text-sm transition-all font-medium placeholder:text-pink-300 dark:placeholder:text-slate-400">
+        </div>
+      </div>
+
+      <!-- Goal Grid Container -->
+      <div class="flex-1 overflow-y-auto max-h-[550px] pr-2 custom-scrollbar pb-4" id="goalsContainer">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="goalsGrid">
+          <!-- JS로 카드 자동 생성 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: 2단계 Action 확인 (Lg: 5 cols) -->
+    <section class="lg:col-span-5 flex flex-col h-full relative">
+      <!-- Decoration -->
+      <i data-lucide="sparkles" class="absolute -top-3 -right-3 w-8 h-8 text-yellow-400 animate-pulse z-10"></i>
+
+      <div class="bg-white dark:bg-slate-800 p-6 rounded-[2.5rem] shadow-md border-2 border-violet-100 dark:border-slate-700/50 transition-colors flex-1 flex flex-col h-full lg:max-h-[750px]">
+        <div class="flex items-center justify-between mb-4 pb-4 border-b-2 border-dashed border-violet-100 dark:border-slate-700">
+          <div class="flex items-center space-x-2">
+            <span class="w-8 h-8 bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 rounded-full flex items-center justify-center text-sm font-bold shadow-sm">2</span>
+            <h2 class="text-lg font-bold text-slate-800 dark:text-white font-cute tracking-wide">나의 다짐 (Action Plan)</h2>
+          </div>
+          <span class="text-[10px] bg-violet-50 text-violet-500 dark:bg-violet-900/30 dark:text-violet-300 px-2.5 py-1 rounded-full font-bold font-mono">STEP 2</span>
+        </div>
+
+        <!-- Default State (Nothing Selected) -->
+        <div id="actionPlaceholder" class="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-5 animate-float">
+          <div class="w-24 h-24 bg-gradient-to-br from-pink-100 to-violet-100 dark:from-slate-700 dark:to-slate-600 rounded-[2rem] flex items-center justify-center text-5xl shadow-inner border-4 border-white dark:border-slate-800 transform rotate-6">
+            🐣
+          </div>
+          <div class="bg-violet-50 dark:bg-slate-700/50 p-4 rounded-2xl border border-violet-100 dark:border-slate-600 relative">
+            <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-violet-50 dark:bg-slate-700 border-t border-l border-violet-100 dark:border-slate-600 transform rotate-45"></div>
+            <h3 class="font-bold text-violet-800 dark:text-violet-300 font-cute text-lg">왼쪽에서 카드를 골라주세요!</h3>
+            <p class="text-xs text-violet-600/70 dark:text-slate-400 mt-2 font-medium">선택하면 멋진 행동 다짐이 뿅! 나타나요 ✨</p>
+          </div>
+        </div>
+
+        <!-- Action Active Content -->
+        <div id="actionActiveContent" class="hidden flex-1 flex flex-col justify-between overflow-y-auto custom-scrollbar pr-2 pb-2">
+          <div class="space-y-5">
+            <!-- Selected Goal Summary Card (Flip Card) -->
+            <div id="goalSummaryCard" class="flip-container w-full min-h-[110px]">
+              <div class="flip-inner h-full rounded-[2rem] shadow-md">
+                <!-- Front -->
+                <div class="flip-front bg-gradient-to-r from-violet-500 to-fuchsia-500 p-5 rounded-[2rem] flex items-center justify-between text-white relative overflow-hidden">
+                  <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+                  <div class="relative z-10 flex gap-4 items-center">
+                    <div id="selectedGoalEmoji" class="text-4xl bg-white/20 w-14 h-14 flex items-center justify-center rounded-2xl shadow-inner backdrop-blur-sm">👑</div>
+                    <div>
+                      <span id="selectedCategory" class="text-[10px] uppercase tracking-wider text-violet-100 font-bold font-mono bg-black/20 px-2 py-0.5 rounded-full inline-block mb-1">카테고리</span>
+                      <h3 id="selectedGoalKor" class="text-xl font-bold font-cute mt-0.5 text-white">더 똑똑한</h3>
+                      <div class="flex items-baseline space-x-2">
+                        <span id="selectedGoalEng" class="font-black text-yellow-300 font-mono text-lg">smarter</span>
+                        <span class="text-xs text-violet-100/80 font-medium">than now</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button onclick="playGoalTTS(event)" class="relative z-10 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white p-3 rounded-2xl transition-all shadow-sm flex flex-col items-center gap-1 shrink-0 group border border-white/30" title="전체 문장 확인 및 듣기">
+                    <i data-lucide="play-circle" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[9px] font-bold">전체듣기</span>
+                  </button>
+                </div>
+                <!-- Back -->
+                <div class="flip-back bg-slate-800 p-5 rounded-[2rem] flex items-center justify-between text-white cursor-pointer border-2 border-violet-500 shadow-xl" onclick="flipGoalCardBack(event)">
+                  <div class="flex-1 pr-3">
+                    <span class="text-[10px] text-violet-300 font-bold font-mono uppercase tracking-wider mb-2 inline-flex items-center gap-1 bg-violet-900/50 px-2 py-1 rounded-full"><i data-lucide="quote" class="w-3 h-3"></i> Full Sentence</span>
+                    <p id="selectedGoalFullSentence" class="font-bold text-lg font-mono break-words leading-relaxed text-yellow-100"></p>
+                  </div>
+                  <div class="w-10 h-10 rounded-2xl bg-violet-600 flex items-center justify-center shrink-0 shadow-sm border border-violet-400">
+                    <i data-lucide="undo-2" class="w-5 h-5 text-white"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Sentences List (Flip Cards) -->
+            <div class="bg-pink-50/50 dark:bg-slate-800/80 p-4 rounded-3xl border border-pink-100 dark:border-slate-700">
+              <h4 class="text-sm font-bold text-pink-500 dark:text-pink-400 mb-3 flex items-center gap-2 font-cute">
+                <div class="bg-pink-200 dark:bg-pink-900/50 p-1.5 rounded-lg text-pink-600 dark:text-pink-300"><i data-lucide="list-checks" class="w-4 h-4"></i></div>
+                어떻게 실천할까요?
+                <span class="text-[10px] font-normal text-slate-400 ml-auto bg-white dark:bg-slate-700 px-2 py-1 rounded-full shadow-sm">(눌러서 확인👆)</span>
+              </h4>
+              <div class="space-y-3" id="actionsList">
+                <!-- JS로 액션 플립카드 동적 삽입 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Printable Card Export Area -->
+          <div class="pt-4 mt-4 flex gap-3">
+            <button id="copyCardBtn" class="flex-1 py-3 px-4 bg-gradient-to-r from-violet-100 to-pink-100 hover:from-violet-200 hover:to-pink-200 dark:from-slate-700 dark:to-slate-700 text-violet-700 dark:text-violet-300 font-bold rounded-2xl transition-all shadow-sm border border-violet-200 dark:border-slate-600 flex items-center justify-center gap-2 transform active:scale-95 font-cute text-sm">
+              <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
+              다짐 전체 내용 복사하기 📝
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Sound Indicator Indicator -->
+  <div id="soundIndicator" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md dark:bg-slate-800/90 dark:text-white text-violet-800 px-6 py-3 rounded-full shadow-xl shadow-violet-200/50 dark:shadow-black/50 text-sm font-bold flex items-center space-x-3 opacity-0 pointer-events-none transform translate-y-4 transition-all duration-300 z-50 border-2 border-violet-200 dark:border-violet-500/50">
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-violet-500"></span>
+    </span>
+    <span id="soundText" class="font-mono tracking-tight">발음을 읽는 중입니다...</span>
+    <i data-lucide="music" class="w-4 h-4 text-pink-400 animate-bounce"></i>
+  </div>
+
+  <!-- Speech Synthesis (TTS) & Logic Script -->
+  <script>
+    // 52가지 모든 비교급 표현 및 Action 플랜 데이터베이스
+    const GOAL_DATABASE = [
+      { id: 141, category: "습관/태도", kor: "더 의식 있는", eng: "more conscious", sentence: "I want to be more conscious than now.", actions: [{ kor: "나는 편의점에서 물건을 살 때 유통기한과 성분표를 꼼꼼하게 확인하는 습관을 들일 것이다.", eng: "I am going to check expiration dates and ingredients." }, { kor: "나는 길거리에 버려진 쓰레기를 보면 그냥 지나치지 않고 쓰레기통에 주워 담을 것이다.", eng: "I will pick up trash on the street and put it in a bin." }, { kor: "나는 도움이 필요한 사회 문제나 뉴스에 관심을 가지고 관련 기사를 찾아 읽을 것이다.", eng: "I am going to read news about social issues." }] },
+      { id: 1, category: "건강/체력", kor: "더 건강한", eng: "healthier", sentence: "I want to be healthier than now.", actions: [{ kor: "나는 매일 규칙적으로 운동할 것이다.", eng: "I am going to exercise every day." }, { kor: "나는 물을 자주 마실 것이다.", eng: "I am going to drink water often." }, { kor: "나는 밤 10시 전에 잠자리에 들 것이다.", eng: "I will sleep before 10 p.m." }] },
+      { id: 53, category: "건강/체력", kor: "더 튼튼한", eng: "stronger", sentence: "I want to be stronger than now.", actions: [{ kor: "나는 하루에 팔굽혀펴기를 20개씩 할 것이다.", eng: "I am going to do 20 push-ups a day." }, { kor: "나는 뼈와 근육을 튼튼하게 하기 위해 골고루 먹을 것이다.", eng: "I will eat well to make my bones and muscles strong." }, { kor: "나는 무거운 장바구니를 들어서 부모님을 도울 것이다.", eng: "I am going to carry heavy shopping bags to help my parents." }] },
+      { id: 2, category: "창의성/지성", kor: "더 창의적인", eng: "more creative", sentence: "I want to be more creative than now.", actions: [{ kor: "나는 매일 스케치북에 그림을 그릴 것이다.", eng: "I am going to draw in my sketchbook every day." }, { kor: "나는 영감을 얻기 위해 유튜브로 예술 영상을 볼 것이다.", eng: "I will watch art clips on YouTube for inspiration." }, { kor: "나는 레고 블록으로 새로운 것을 만들 것이다.", eng: "I am going to make new things with LEGO blocks." }] },
+      { id: 54, category: "창의성/지성", kor: "더 지혜로운", eng: "wiser", sentence: "I want to be wiser than now.", actions: [{ kor: "나는 결정을 내리기 전에 깊게 생각하는 습관을 기를 것이다.", eng: "I am going to think deeply before making a decision." }, { kor: "나는 세상을 지혜롭게 살다 간 훌륭한 사람들의 책을 읽을 것이다.", eng: "I will read books about wise people in history." }, { kor: "나는 친구들의 훌륭한 행동을 관찰하고 배울 것이다.", eng: "I am going to learn from the good actions of my friends." }] },
+      { id: 55, category: "창의성/지성", kor: "더 박식한", eng: "more knowledgeable", sentence: "I want to be more knowledgeable than now.", actions: [{ kor: "나는 매달 유익한 정보가 담긴 지식 도서를 한 권씩 읽을 것이다.", eng: "I am going to read one informative book every month." }, { kor: "나는 교육적인 퀴즈 프로그램이나 뉴스를 자주 볼 것이다.", eng: "I will watch educational quiz shows or informative news." }, { kor: "나는 궁금한 내용이나 모르는 개념이 나오면 즉시 사전을 찾아볼 것이다.", eng: "I am going to search for things I don't know in the dictionary." }] },
+      { id: 56, category: "외모/스타일", kor: "더 멋진", eng: "cooler", sentence: "I want to be cooler than now.", actions: [{ kor: "나는 나에게 잘 맞는 패션 스타일을 찾아볼 것이다.", eng: "I am going to find my own cool fashion style." }, { kor: "나는 트렌디한 음악을 들으며 새로운 춤 동작을 배울 것이다.", eng: "I will listen to trendy music and learn new dance moves." }, { kor: "나는 친구들과의 약속을 잘 지켜서 멋진 사람이 될 것이다.", eng: "I am going to keep my promises to be a cool friend." }] },
+      { id: 57, category: "외모/스타일", kor: "더 아름다운", eng: "more beautiful", sentence: "I want to be more beautiful than now.", actions: [{ kor: "나는 주변 사람들에게 다정한 말과 배려 섞인 조언을 할 것이다.", eng: "I am going to use polite and beautiful words to others." }, { kor: "나는 매일 아침저녁으로 세수를 깨끗이 하고 로션을 바를 것이다.", eng: "I will wash my face carefully and put on lotion every day." }, { kor: "나는 앉거나 걸어 다닐 때 항상 올바른 자세를 지킬 것이다.", eng: "I am going to keep a good posture when I sit and walk." }] },
+      { id: 58, category: "외모/스타일", kor: "더 예쁜", eng: "prettier", sentence: "I want to be prettier than now.", actions: [{ kor: "나는 누군가를 대할 때 항상 밝고 상냥한 미소를 보여줄 것이다.", eng: "I am going to smile brightly when I meet people." }, { kor: "나는 내가 가장 사랑하는 알록달록한 헤어액세서리를 매치해 볼 것이다.", eng: "I will wear my favorite colorful hairpins." }, { kor: "나는 맑은 피부를 가꾸기 위해 채소 등 영양가 높은 음식을 먹을 것이다.", eng: "I am going to eat healthy food for my skin." }] },
+      { id: 3, category: "관계/인성", kor: "더 친절한", eng: "kinder", sentence: "I want to be kinder than now.", actions: [{ kor: "나는 매일 친구들에게 고맙다고 말할 것이다.", eng: "I am going to say 'Thank you' to my friends every day." }, { kor: "나는 저녁 식 세후에 어머니를 도울 것이다.", eng: "I will help my mom after dinner." }, { kor: "나는 사람들과 이야기할 때 더 자주 웃을 것이다.", eng: "I am going to smile more often when I talk to people." }] },
+      { id: 4, category: "습관/태도", kor: "더 정돈된", eng: "more organized", sentence: "I want to be more organized than now.", actions: [{ kor: "나는 매일 아침 내 책상을 청소할 것이다.", eng: "I am going to clean my desk every morning." }, { kor: "나는 잠자기 전에 내 책가방을 챙길 것이다.", eng: "I will pack my school bag before I go to sleep." }, { kor: "나는 플래너에 해야 할 일 목록을 작성할 것이다.", eng: "I am going to write my to-do list in a planner." }] },
+      { id: 5, category: "건강/체력", kor: "더 빠른", eng: "faster", sentence: "I want to be faster than now.", actions: [{ kor: "나는 매일 오후에 줄넘기를 100번 할 것이다.", eng: "I am going to jump rope 100 times every afternoon." }, { kor: "나는 잠자기 전에 다리 스트레칭을 할 것이다.", eng: "I will stretch my legs before bed." }, { kor: "나는 주말에 공원에서 달릴 것이다.", eng: "I am going to run in the park on weekends." }] },
+      { id: 6, category: "창의성/지성", kor: "더 똑똑한", eng: "smarter", sentence: "I want to be smarter than now.", actions: [{ kor: "나는 매주 영어 책을 한 권씩 읽을 것이다.", eng: "I am going to read one English book every week." }, { kor: "나는 매일 학교에서 배운 것을 복습할 것이다.", eng: "I will review what I learned at school every day." }, { kor: "나는 매일 어려운 수학 문제를 세 개씩 풀 것이다.", eng: "I am going to solve three difficult math problems daily." }] },
+      { id: 7, category: "관계/인성", kor: "더 친근한", eng: "friendlier", sentence: "I want to be friendlier than now.", actions: [{ kor: "나는 우리 반 친구들에게 먼저 아침 인사를 할 것이다.", eng: "I am going to say 'Good morning!' first to my classmates." }, { kor: "나는 친구들이 이야기할 때 귀 기울여 들을 것이다.", eng: "I will listen carefully when my friends tell stories." }, { kor: "나는 친구들과 내 간식을 나누어 먹을 것이다.", eng: "I am going to share my snacks with my friends." }] },
+      { id: 8, category: "성향/감정", kor: "더 용감한", eng: "braver", sentence: "I want to be braver than now.", actions: [{ kor: "나는 수업 시간에 손을 들고 질문에 답할 것이다.", eng: "I am going to raise my hand and answer questions in class." }, { kor: "나는 평소에 잘 먹지 않던 새로운 음식에 도전해 볼 것이다.", eng: "I will try new foods that I don't usually eat." }, { kor: "나는 말하기 평가에서 영어로 크게 말할 것이다.", eng: "I am going to speak English loudly in speaking tests." }] },
+      { id: 9, category: "성향/감정", kor: "더 자신감 있는", eng: "more confident", sentence: "I want to be more confident than now.", actions: [{ kor: "나는 말할 때 상대방의 눈을 바라볼 것이다.", eng: "I am going to look at people's eyes when I talk." }, { kor: "나는 매일 아침 나 자신에게 '난 할 수 있어!'라고 다짐할 것이다.", eng: "I will tell myself 'I can do it!' every morning." }, { kor: "나는 내가 가장 좋아하는 춤을 더 열심히 연습할 것이다.", eng: "I am going to practice my favorite dance harder." }] },
+      { id: 10, category: "성향/감정", kor: "더 행복한", eng: "happier", sentence: "I want to be happier than now.", actions: [{ kor: "나는 매일 밤 일기에 좋은 일 3가지를 적을 것이다.", eng: "I am going to write three good things in my diary every night." }, { kor: "나는 주말에 나의 귀여운 강아지와 놀아줄 것이다.", eng: "I will play with my puppy on weekends." }, { kor: "나는 지치고 힘들 때 내가 가장 좋아하는 음악을 들을 것이다.", eng: "I am going to listen to my favorite music when I feel tired." }] },
+      { id: 11, category: "습관/태도", kor: "더 부지런한", eng: "more hardworking", sentence: "I want to be more hardworking than now.", actions: [{ kor: "나는 매일 아침 7시에 일어날 것이다.", eng: "I am going to get up at 7 a.m. every morning." }, { kor: "나는 컴퓨터 게임을 하기 전에 먼저 숙제를 마칠 것이다.", eng: "I will finish my homework before playing computer games." }, { kor: "나는 주말에 부모님을 도와 집안을 청소할 것이다.", eng: "I am going to help my parents clean the house on weekends." }] },
+      { id: 12, category: "습관/태도", kor: "더 참을성 있는", eng: "more patient", sentence: "I want to be more patient than now.", actions: [{ kor: "나는 줄을 설 때 내 차례가 올 때까지 조용히 기다릴 것이다.", eng: "I am going to wait quietly for my turn in line." }, { kor: "나는 친구들이 대화할 때 중간에 말을 끊지 않을 것이다.", eng: "I will listen to my friends without cutting them off." }, { kor: "나는 화가 날 때 심호흡을 세 번 크게 쉴 것이다.", eng: "I am going to take three deep breaths when I get angry." }] },
+      { id: 13, category: "습관/태도", kor: "더 자제심 있는", eng: "more self-controlled", sentence: "I want to be more self-controlled than now.", actions: [{ kor: "나는 하루에 스마트폰을 딱 1시간만 쓸 것이다.", eng: "I am going to use my smartphone for only one hour a day." }, { kor: "나는 정크푸드를 적게 먹고 밤늦게 야식을 피할 것이다.", eng: "I will eat less junk food and avoid night snacks." }, { kor: "나는 유튜브 동영상을 보기 전에 먼저 공부를 끝낼 것이다.", eng: "I am going to study first before watching YouTube videos." }] },
+      { id: 15, category: "건강/체력", kor: "더 날씬한", eng: "slimmer", sentence: "I want to be slimmer than now.", actions: [{ kor: "나는 감자칩 대신 신선한 야채와 과일을 먹을 것이다.", eng: "I am going to eat more vegetables and fruits instead of chips." }, { kor: "나는 저녁 식사 후에 가족과 함께 가볍게 산책할 것이다.", eng: "I will go for a brisk walk after dinner with my family." }, { kor: "나는 탄산음료를 줄이고 맑은 물을 많이 마실 것이다.", eng: "I am going to cut down on soda and drink more water." }] },
+      { id: 16, category: "건강/체력", kor: "더 키가 큰", eng: "taller", sentence: "I want to be taller than now.", actions: [{ kor: "나는 매일 아침 우유를 한 잔씩 꼭 마실 것이다.", eng: "I am going to drink a glass of milk every morning." }, { kor: "나는 일어나자마자 쭉쭉 스트레칭 운동을 할 것이다.", eng: "I will do stretching exercises right after I wake up." }, { kor: "나는 성장 호르몬이 나오도록 밤 10시 30분 전에 잘 것이다.", eng: "I am going to go to sleep before 10:30 p.m. for growth hormones." }] },
+      { id: 17, category: "성향/감정", kor: "더 유머스러운", eng: "more humorous", sentence: "I want to be more humorous than now.", actions: [{ kor: "나는 재치 있는 유머를 배우기 위해 웃긴 이야기를 읽을 것이다.", eng: "I am going to read funny stories or riddles to learn jokes." }, { kor: "나는 점심시간에 우리 반 친구들에게 농담을 들려줄 것이다.", eng: "I will tell a funny joke to my friends during lunchtime." }, { kor: "나는 항상 웃는 연습을 하고 다른 사람에게 긍정적 반응을 보일 것이다.", eng: "I am going to practice smiling and positive reactions." }] },
+      { id: 18, category: "관계/인성", kor: "더 인기 있는", eng: "more popular", sentence: "I want to be more popular than now.", actions: [{ kor: "나는 반 친구들의 이름을 다 기억하고 다정하게 인사할 것이다.", eng: "I am going to remember my classmates' names and greet them nicely." }, { kor: "나는 친구들이 힘든 순간을 겪고 있을 때 먼저 도와줄 것이다.", eng: "I will help my friends when they are having a hard time." }, { kor: "나는 적극적으로 경청하고 친구들에게 박수를 크게 쳐줄 것이다.", eng: "I am going to be a good listener and clap for my friends." }] },
+      { id: 20, category: "습관/태도", kor: "더 의지가 굳은", eng: "more determined", sentence: "I want to be more determined than now.", actions: [{ kor: "나는 시작한 일은 무엇이든 끝까지 깔끔하게 끝낼 것이다.", eng: "I am going to finish what I start every time." }, { kor: "나는 수학 문제가 아무리 어려워도 쉽게 포기하지 않을 것이다.", eng: "I will not give up even when math problems are difficult." }, { kor: "나는 매일 아침 나의 멋진 목표들을 마음속으로 상기할 것이다.", eng: "I am going to remind myself of my goals every morning." }] },
+      { id: 29, category: "습관/태도", kor: "더 정직한", eng: "more honest", sentence: "I want to be more honest than now.", actions: [{ kor: "나는 실수를 했을 때 두려워하지 않고 진실을 말할 것이다.", eng: "I am going to tell the truth even when I make a mistake." }, { kor: "나는 어떤 시험이나 게임을 할 때도 절대 반칙하지 않을 것이다.", eng: "I will not cheat on any tests or games." }, { kor: "나는 주운 잃어버린 물건을 바로 선생님께 갖다 드릴 것이다.", eng: "I am going to return lost items to the teacher." }] },
+      { id: 30, category: "습관/태도", kor: "더 성실한", eng: "more diligent", sentence: "I want to be more diligent than now.", actions: [{ kor: "나는 매일 저녁 빠짐없이 일기를 쓸 것이다.", eng: "I am going to write in my diary every evening." }, { kor: "나는 내게 주어진 교실 청소 구역 책임을 끝까지 다할 것이다.", eng: "I will do my classroom cleaning duty faithfully." }, { kor: "나는 매일 배운 것을 15분씩이라도 집중해서 복습할 것이다.", eng: "I am going to review my lessons for 15 minutes every day." }] },
+      { id: 32, category: "습관/태도", kor: "더 침착한", eng: "calmer", sentence: "I want to be calmer than now.", actions: [{ kor: "나는 긴장되거나 당황스러울 때 더 차분하고 천천히 말할 것이다.", eng: "I am going to speak slowly when I am nervous." }, { kor: "나는 화나는 마음이 들 때 말하기 전 마음속으로 열까지 셀 것이다.", eng: "I will count to ten before I say something angry." }, { kor: "나는 교실이 조금 시끄럽고 산만할 때 조용한 음악을 감상할 것이다.", eng: "I am going to listen to quiet music when the classroom is noisy." }] },
+      { id: 33, category: "관계/인성", kor: "더 정중한", eng: "more polite", sentence: "I want to be more polite than now.", actions: [{ kor: "나는 선생님들께 친절하고 바른 높임말을 완전히 사용할 것이다.", eng: "I am going to use full and kind sentences to teachers." }, { kor: "나는 복잡한 인파 속을 헤치고 갈 때 꼭 '실례합니다'라고 말할 것이다.", eng: "I will say 'Excuse me' when I pass through a crowd." }, { kor: "나는 내 뒤에 들어오는 사람을 위해 친절하게 문을 잡아줄 것이다.", eng: "I am going to hold the door open for the person behind me." }] },
+      { id: 34, category: "습관/태도", kor: "더 책임감 있는", eng: "more responsible", sentence: "I want to be more responsible than now.", actions: [{ kor: "나는 조별 프로젝트에서 내 역할을 정확히 시간 내에 마칠 것이다.", eng: "I am going to finish my group project role on time." }, { kor: "나는 내 개인 학습 도구와 준비물을 스스로 철저히 챙길 것이다.", eng: "I will take care of my own school supplies." }, { kor: "나는 우리 집 반려동물에게 매일 직접 밥을 챙겨줄 것이다.", eng: "I am going to feed my pet at home every day." }] },
+      { id: 35, category: "관계/인성", kor: "더 사교적인", eng: "more outgoing", sentence: "I want to be more outgoing than now.", actions: [{ kor: "나는 이번 주에 낯선 반 친구 세 명에게 먼저 살갑게 인사할 것이다.", eng: "I am going to say hello to three new friends this week." }, { kor: "나는 다양한 사람을 사귀기 위해 학교 체육 동아리에 가입할 것이다.", eng: "I will join a school sports club to meet more people." }, { kor: "나는 쉬는 시간에 구석에 있지 않고 적극적으로 다가가 친구와 대화할 것이다.", eng: "I am going to talk to friends during recess." }] },
+      { id: 36, category: "성향/감정", kor: "더 웃음이 많은", eng: "more smiley", sentence: "I want to be more smiley than now.", actions: [{ kor: "나는 매일 아침 거울 속에 비친 나를 보고 싱긋 미소 지을 것이다.", eng: "I am going to look in the mirror and smile every morning." }, { kor: "나는 친구들이 재밌는 농담을 던질 때 시원하게 웃어줄 것이다.", eng: "I will laugh out loud when my friends tell funny jokes." }, { kor: "나는 기분 좋게 사진 찍을 때 더욱 행복하고 예쁜 미소를 보여줄 것이다.", eng: "I am going to make a happy face when I take photos." }] },
+      { id: 37, category: "관계/인성", kor: "더 많이 사랑하는", eng: "more loving", sentence: "I want to be more loving than now.", actions: [{ kor: "나는 밤에 잠자리에 들기 전 부모님께 '사랑해요'라고 속삭일 것이다.", eng: "I am going to say 'I love you' to my parents before bed." }, { kor: "나는 주말에 우리 사랑하는 가족들에게 뜻깊은 감사 손편지를 쓸 것이다.", eng: "I will write a thank-you letter to my family on weekends." }, { kor: "나는 집에 하교하여 들어오자마자 반려견을 포근하게 안아줄 것이다.", eng: "I am going to hug my puppy when I come back home." }] },
+      { id: 38, category: "관계/인성", kor: "더 애정 넘치는", eng: "more affectionate", sentence: "I want to be more affectionate than now.", actions: [{ kor: "나는 모둠 활동에서 좋은 성과를 냈을 때 다 같이 손바닥을 부딪칠 것이다.", eng: "I am going to give a high-five to my friends when they do well." }, { kor: "나는 힘든 일로 풀이 죽어있는 친구를 따스하게 위로해 줄 것이다.", eng: "I will comfort my friend when they are sad." }, { kor: "나는 친구와 스마트폰 메신저를 주고받을 때 다정한 말투를 선사할 것이다.", eng: "I am going to use warm and sweet words in my text messages." }] },
+      { id: 39, category: "관계/인성", kor: "더 관심을 기울이는", eng: "more attentive", sentence: "I want to be more attentive than now.", actions: [{ kor: "나는 수업하는 시간 내내 단 한 번도 한눈팔지 않고 선생님을 응시할 것이다.", eng: "I am going to look at the teacher during the whole class." }, { kor: "나는 내 친구가 흥미롭게 자신의 생각을 전할 때 고개를 끄덕여줄 것이다.", eng: "I will nod my head when my friends speak to me." }, { kor: "나는 대화 중에 스마트폰 화면을 꺼두고 오직 대화 상대방에게 집중할 것이다.", eng: "I am going to focus on the speaker without checking my phone." }] },
+      { id: 40, category: "관계/인성", kor: "더 적극적인", eng: "more active", sentence: "I want to be more active than now.", actions: [{ kor: "나는 학교 행사나 발표대회가 생기면 솔선수범하여 도맡을 것이다.", eng: "I am going to volunteer for the school event leader." }, { kor: "나는 체육 시간이 다가오면 지치지 않고 누구보다 힘차게 참여해 뛸 것이다.", eng: "I will run and play hard during physical education class." }, { kor: "나는 조별로 모여 앉았을 때 누구보다 먼저 나의 재미있는 생각을 나눌 것이다.", eng: "I am going to share my ideas first in group work." }] },
+      { id: 42, category: "관계/인성", kor: "더 존중하는", eng: "more respectful", sentence: "I want to be more respectful than now.", actions: [{ kor: "나는 상대방이 다른 이야기를 전할 때 한마디도 자르지 않고 들을 것이다.", eng: "I am going to listen to other people's opinions carefully." }, { kor: "나는 다른 역사적 가치를 품은 나라의 문화를 폭넓게 존중할 것이다.", eng: "I will respect different cultures and traditions." }, { kor: "나는 남녀노소 지위고하를 막론하고 모두에게 아름다운 배려어를 쓸 것이다.", eng: "I am going to use polite language to everyone." }] },
+      { id: 43, category: "리더십/자아", kor: "더 나은", eng: "better", sentence: "I want to be better than yesterday.", actions: [{ kor: "나는 실수를 두려워하지 않고 그것을 내 발전의 자양분으로 삼을 것이다.", eng: "I am going to learn from my mistakes." }, { kor: "나는 영어 발표가 잡히면 당황하지 않고 방에서 3회 넘게 스스로 읽어볼 것이다.", eng: "I will practice my English presentation three times." }, { kor: "나는 매일 아침 길가 쓰레기를 줍는 것 같은 뜻깊은 착한 일을 실천하겠다.", eng: "I am going to do one good deed every day." }] },
+      { id: 44, category: "리더십/자아", kor: "더 헌신적인", eng: "more dedicated", sentence: "I want to be more dedicated than now.", actions: [{ kor: "나는 약속된 아침 등교 모임이나 동아리 준비 시각보다 10분 빨리 움직일 것이다.", eng: "I am going to arrive 10 minutes early for my school club." }, { kor: "나는 모둠과제가 막혔을 때 시간과 관심을 기꺼이 쏟을 것이다.", eng: "I will spend my free time helping our team project." }, { kor: "나는 연주하는 학교 오케스트라 파트가 완벽해지도록 방과 후 꾸준히 힘쓸 것이다.", eng: "I am going to practice the school orchestra music harder." }] },
+      { id: 45, category: "관계/인성", kor: "더 봉사하는", eng: "more helpful", sentence: "I want to be more helpful than now.", actions: [{ kor: "나는 더러워진 학교 운동장의 낙엽과 쓰레기를 함께 정리할 것이다.", eng: "I am going to clean the school yard with my friends." }, { kor: "나는 엘리베이터 문이 닫히기 전 타는 이웃들을 위해 버튼을 눌러줄 것이다.", eng: "I will hold the elevator door for neighbors." }, { kor: "나는 주말 휴일 시간을 알차게 내어 도서관 책 정리 활동을 지원하겠다.", eng: "I am going to volunteer at the library on weekends." }] },
+      { id: 46, category: "리더십/자아", kor: "더 진취적인", eng: "more enterprising", sentence: "I want to be more enterprising than now.", actions: [{ kor: "나는 아무도 해보지 않은 독창적인 과학 프로젝트 주제를 설정해 탐구할 것이다.", eng: "I am going to start a new science project." }, { kor: "나는 난관에 부딪혔을 때 한숨 쉬기보다 새로운 해결 방안을 떠올려 보겠다.", eng: "I will find creative solutions when we have a problem." }, { kor: "나는 세상을 개척해 낸 훌륭한 기업가와 리더들의 두터운 전기를 분석해 보겠다.", eng: "I am going to read books about great leaders and entrepreneurs." }] },
+      { id: 47, category: "리더십/자아", kor: "더 열린 마음의", eng: "more open-minded", sentence: "I want to be more open-minded than now.", actions: [{ kor: "나는 평소에 접해보지 못한 다른 대륙과 기후의 음식들을 시도하겠다.", eng: "I am going to try different types of global food." }, { kor: "나는 선생님과 내 베스트 프렌드가 조언해 주는 조언들을 겸허히 수긍하겠다.", eng: "I will accept feedback from my teachers and friends." }, { kor: "나는 한쪽 장르만 듣지 않고 완전히 생소한 국악이나 클래식도 열린 마음으로 듣겠다.", eng: "I am going to listen to new genres of music." }] },
+      { id: 48, category: "리더십/자아", kor: "더 솔선수범하는", eng: "more leading", sentence: "I want to be more leading than now.", actions: [{ kor: "나는 교실 구석구석에 흩어진 더러운 휴지조각을 누구보다 먼저 가볍게 줍겠다.", eng: "I am going to pick up trash on the classroom floor first." }, { kor: "나는 당번 시각이 되지 않아도 선생님이 힘들어 보이면 적극적으로 청소하겠다.", eng: "I will start cleaning before the teacher asks." }, { kor: "나는 담임선생님이 반을 대표할 발표자를 찾을 때 제일 먼저 당당히 설 것이다.", eng: "I am going to present my speech first in class." }] },
+      { id: 49, category: "관계/인성", kor: "더 이타적인", eng: "more selfless", sentence: "I want to be more selfless than now.", actions: [{ kor: "나는 가파른 소나기가 내릴 때 우산이 안 보이는 친구와 나란히 나누어 쓸 것이다.", eng: "I am going to share my favorite umbrella with a friend in the rain." }, { kor: "나는 명절 버스나 기차에 탔을 때 서 계시는 할머니께 내 안락한 의자를 내어드릴 것이다.", eng: "I will give the best seat to my grandparents." }, { kor: "나는 가끔은 내 이익보다 다른 팀 동료들의 행복과 안정을 더 중요하게 대할 것이다.", eng: "I am going to put other people's needs before mine sometimes." }] },
+      { id: 50, category: "관계/인성", kor: "더 배려하는", eng: "more caring", sentence: "I want to be more caring than now.", actions: [{ kor: "나는 누구나 책을 읽고 있는 공공장소에 들어설 때 뒤꿈치를 들어 다닐 것이다.", eng: "I am going to speak quietly in public places like libraries." }, { kor: "나는 아파서 결석하여 누워있는 동료의 우편함에 그날 학습물을 고이 두겠다.", eng: "I will bring homework to my sick classmate's house." }, { kor: "나는 밤이 아주 늦었을 때 아파트 아래층을 배려해 발소리를 내지 않고 다닐 것이다.", eng: "I am going to avoid making loud noises at night." }] },
+      { id: 14, category: "창의성/지성", kor: "더 능력이 있는", eng: "more capable", sentence: "I want to be more capable than now.", actions: [{ kor: "나는 매일 30분씩 악기 연주를 연습할 것이다.", eng: "I am going to practice playing an instrument for 30 minutes a day." }, { kor: "나는 코딩이나 영어 수업을 열심히 들을 것이다.", eng: "I will take coding or English classes diligently." }, { kor: "나는 매달 새로운 기술을 하나씩 배울 것이다.", eng: "I am going to learn one new skill every month." }] },
+      { id: 19, category: "습관/태도", kor: "더 집중하는", eng: "more focused", sentence: "I want to be more focused than now.", actions: [{ kor: "나는 공부할 때 스마트폰을 끌 것이다.", eng: "I am going to turn off my smartphone while studying." }, { kor: "나는 자리에서 움직이지 않고 30분 동안 공부할 것이다.", eng: "I will study at my desk for 30 minutes without moving." }, { kor: "나는 독서를 시작하기 전에 책상을 정리할 것이다.", eng: "I am going to clean my desk before I start reading." }] },
+      { id: 21, category: "성향/감정", kor: "더 긍정적인", eng: "more positive", sentence: "I want to be more positive than now.", actions: [{ kor: "나는 상황의 좋은 면을 보려고 노력할 것이다.", eng: "I am going to look on the bright side of things." }, { kor: "나는 실수했을 때 '다음엔 더 잘될 거야!'라고 말할 것이다.", eng: "I will say 'Next time will be better!' when I make a mistake." }, { kor: "나는 잠들기 전 내 하루에서 좋은 점 한 가지를 찾을 것이다.", eng: "I am going to find one good thing about my day before sleep." }] },
+      { id: 22, category: "성향/감정", kor: "더 쾌활한", eng: "more cheerful", sentence: "I want to be more cheerful than now.", actions: [{ kor: "나는 큰 소리와 밝은 미소로 사람들에게 인사할 것이다.", eng: "I am going to greet people with a big smile and a loud voice." }, { kor: "나는 아침에 신나고 행복한 음악을 들을 것이다.", eng: "I will listen to upbeat and happy music in the morning." }, { kor: "나는 저녁 식사 때 가족들과 재미있는 이야기를 나눌 것이다.", eng: "I am going to share funny stories with my family at dinner." }] },
+      { id: 23, category: "성향/감정", kor: "더 여유로운", eng: "more relaxed", sentence: "I want to be more relaxed than now.", actions: [{ kor: "나는 평소보다 20분 일찍 일어날 것이다.", eng: "I am going to wake up 20 minutes earlier than usual." }, { kor: "나는 전날 밤에 책가방과 옷을 미리 준비할 것이다.", eng: "I will prepare my school bag and school uniform the night before." }, { kor: "나는 마음이 조급해질 때 심호흡을 세 번 할 것이다.", eng: "I am going to take three deep breaths when I feel rushed." }] },
+      { id: 24, category: "성향/감정", kor: "더 자유로운", eng: "freer", sentence: "I want to be freer than now.", actions: [{ kor: "나는 계획 없이 내가 가장 좋아하는 취미를 하며 한 시간을 보낼 것이다.", eng: "I am going to spend one hour doing my favorite hobby without a plan." }, { kor: "나는 다른 사람들에게 내 생각과 의견을 솔직하게 표현할 것이다.", eng: "I will express my thoughts and opinions honestly to others." }, { kor: "나는 공원에 걸어갈 때 새로운 길로 가볼 것이다.", eng: "I am going to try a new path when I walk to the park." }] },
+      { id: 26, category: "외모/스타일", kor: "더 맵시있는", eng: "more stylish", sentence: "I want to be more stylish than now.", actions: [{ kor: "나는 매일 아침 머리를 단정하게 빗을 것이다.", eng: "I am going to comb my hair neatly every morning." }, { kor: "나는 전날 밤에 학교에 입고 갈 옷을 신중하게 고를 것이다.", eng: "I will choose my school outfit carefully the night before." }, { kor: "나는 패션 잡지나 스타일 관련 사이트를 찾아볼 것이다.", eng: "I am going to read fashion magazines or look at style sites." }] },
+      { id: 41, category: "리더십/자아", kor: "더 도전적인", eng: "more challenging", sentence: "I want to be more challenging than now.", actions: [{ kor: "나는 학교 영어 말하기 대회에 참가할 것이다.", eng: "I am going to enter the school English speech contest." }, { kor: "나는 컴퓨터 코딩의 어려운 단계에 도전해 볼 것이다.", eng: "I will try a difficult level of computer coding." }, { kor: "나는 인라인스케이트 같은 새로운 스포츠를 배울 것이다.", eng: "I am going to learn a new sport like inline skating." }] },
+      { id: 52, category: "창의성/지성", kor: "더 유능한", eng: "more competent", sentence: "I want to be more competent than now.", actions: [{ kor: "나는 컴퓨터 발표 도구 사용법을 배울 것이다.", eng: "I am going to learn how to use computer presentation tools." }, { kor: "나는 매일 10분 동안 영어 말하기 실력을 연습할 것이다.", eng: "I will practice my English speaking skills for 10 minutes daily." }, { kor: "나는 수업 시간에 선생님의 설명에 온전히 집중할 것이다.", eng: "I am going to pay attention to the teacher's instructions in class." }] },
+      { id: 101, category: "건강/체력", kor: "더 탄탄한", eng: "fitter", sentence: "I want to be fitter than now.", actions: [{ kor: "나는 일주일에 3번 조깅을 할 것이다.", eng: "I am going to jog three times a week." }, { kor: "나는 엘리베이터 대신 계단을 오를 것이다.", eng: "I will climb stairs instead of taking the elevator." }, { kor: "나는 군것질 대신 과일을 먹을 것이다.", eng: "I am going to eat fruits instead of junk food." }] },
+      { id: 102, category: "건강/체력", kor: "더 활기찬", eng: "more energetic", sentence: "I want to be more energetic than now.", actions: [{ kor: "나는 매일 아침 일찍 일어날 것이다.", eng: "I am going to wake up early every morning." }, { kor: "나는 아침 식사를 거르지 않고 먹을 것이다.", eng: "I will eat breakfast without skipping." }, { kor: "나는 쉬는 시간에 친구들과 밖에서 뛰어놀 것이다.", eng: "I am going to play outside with friends during recess." }] },
+      { id: 103, category: "건강/체력", kor: "더 유연한", eng: "more flexible", sentence: "I want to be more flexible than now.", actions: [{ kor: "나는 아침마다 10분씩 요가를 할 것이다.", eng: "I am going to do yoga for 10 minutes every morning." }, { kor: "나는 체육 시간 전에 충분히 스트레칭을 할 것이다.", eng: "I will stretch enough before P.E. class." }, { kor: "나는 다리 찢기 연습을 꾸준히 할 것이다.", eng: "I am going to practice doing the splits steadily." }] },
+      { id: 104, category: "건강/체력", kor: "더 체격이 큰", eng: "bigger", sentence: "I want to be bigger than now.", actions: [{ kor: "나는 편식하지 않고 골고루 밥을 먹을 것이다.", eng: "I am going to eat a balanced diet without being picky." }, { kor: "나는 성장을 위해 일찍 잠자리에 들 것이다.", eng: "I will go to bed early for my growth." }, { kor: "나는 단백질이 풍부한 음식을 챙겨 먹을 것이다.", eng: "I am going to eat protein-rich foods." }] },
+      { id: 105, category: "건강/체력", kor: "더 듬직한", eng: "heavier", sentence: "I want to be heavier than now.", actions: [{ kor: "나는 체중을 늘리기 위해 건강한 간식을 먹을 것이다.", eng: "I am going to eat healthy snacks to gain weight." }, { kor: "나는 근육을 키우는 근력 운동을 할 것이다.", eng: "I will do strength training to build muscles." }, { kor: "나는 매끼 식사를 든든하게 먹을 것이다.", eng: "I am going to eat hearty meals every time." }] },
+      { id: 106, category: "건강/체력", kor: "더 날렵한", eng: "lighter", sentence: "I want to be lighter than now.", actions: [{ kor: "나는 저녁 식사 후 가볍게 동네를 산책할 것이다.", eng: "I am going to take a light walk after dinner." }, { kor: "나는 달리기 연습을 매일 15분씩 할 것이다.", eng: "I will practice running for 15 minutes a day." }, { kor: "나는 기름진 음식 대신 채소를 많이 먹을 것이다.", eng: "I am going to eat lots of vegetables instead of greasy food." }] },
+      { id: 107, category: "건강/체력", kor: "운동을 더 잘하는", eng: "more athletic", sentence: "I want to be more athletic than now.", actions: [{ kor: "나는 학교 스포츠 클럽에 가입해서 활동할 것이다.", eng: "I am going to join a school sports club." }, { kor: "나는 체육 시간에 배운 동작을 주말에 복습할 것이다.", eng: "I will practice P.E. movements on weekends." }, { kor: "나는 방과 후에 친구들과 축구나 농구를 할 것이다.", eng: "I am going to play soccer or basketball after school." }] },
+      { id: 108, category: "건강/체력", kor: "더 힘센", eng: "more powerful", sentence: "I want to be more powerful than now.", actions: [{ kor: "나는 놀이터 철봉에 매달리기 연습을 할 것이다.", eng: "I am going to practice hanging on the monkey bars." }, { kor: "나는 부모님의 무거운 짐을 번쩍 들어드릴 것이다.", eng: "I will carry heavy bags for my parents." }, { kor: "나는 팔굽혀펴기와 윗몸일으키기를 매일 할 것이다.", eng: "I am going to do push-ups and sit-ups daily." }] },
+      { id: 109, category: "건강/체력", kor: "더 균형 잡힌", eng: "more balanced", sentence: "I want to be more balanced than now.", actions: [{ kor: "나는 한 발로 서서 오래 버티기 연습을 할 것이다.", eng: "I am going to practice standing on one foot." }, { kor: "나는 의자에 앉을 때 허리를 곧게 펴고 앉을 것이다.", eng: "I will sit straight on my chair." }, { kor: "나는 주말마다 공원에서 자전거를 탈 것이다.", eng: "I am going to ride a bike in the park on weekends." }] },
+      { id: 110, category: "건강/체력", kor: "더 민첩한", eng: "more coordinated", sentence: "I want to be more coordinated than now.", actions: [{ kor: "나는 줄넘기 쌩쌩이(이단뛰기)를 연습할 것이다.", eng: "I am going to practice double unders with a jump rope." }, { kor: "나는 배드민턴을 치며 순발력을 기를 것이다.", eng: "I will play badminton to improve my agility." }, { kor: "나는 리듬에 맞춰 춤추는 연습을 할 것이다.", eng: "I am going to practice dancing to the rhythm." }] },
+      { id: 111, category: "창의성/지성", kor: "더 영리한", eng: "more intelligent", sentence: "I want to be more intelligent than now.", actions: [{ kor: "나는 두뇌 회전에 좋은 퍼즐이나 체스를 할 것이다.", eng: "I am going to play puzzles or chess for my brain." }, { kor: "나는 어려운 문제를 다양한 방법으로 풀어볼 것이다.", eng: "I will try to solve difficult problems in various ways." }, { kor: "나는 다양한 분야의 다큐멘터리를 시청할 것이다.", eng: "I am going to watch documentaries on various topics." }] },
+      { id: 112, category: "창의성/지성", kor: "더 호기심 많은", eng: "more curious", sentence: "I want to be more curious than now.", actions: [{ kor: "나는 모르는 것이 생기면 항상 '왜?'라고 질문할 것이다.", eng: "I am going to ask 'Why?' when I don't know something." }, { kor: "나는 자연을 관찰하고 관찰 일기를 쓸 것이다.", eng: "I will observe nature and write a journal." }, { kor: "나는 새로운 장소나 박물관에 가보기를 즐길 것이다.", eng: "I am going to enjoy visiting new places or museums." }] },
+      { id: 113, category: "창의성/지성", kor: "더 솜씨 좋은", eng: "more skillful", sentence: "I want to be more skillful than now.", actions: [{ kor: "나는 손으로 만드는 종이접기나 공예를 연습할 것이다.", eng: "I am going to practice origami or crafts." }, { kor: "나는 요리할 때 부모님을 도와 칼질이나 재료 손질을 배울 것이다.", eng: "I will help my parents and learn how to cook." }, { kor: "나는 피아노나 리코더 등 악기 연주를 더 다듬을 것이다.", eng: "I am going to refine my instrument playing skills." }] },
+      { id: 114, category: "관계/인성", kor: "더 사려 깊은", eng: "more thoughtful", sentence: "I want to be more thoughtful than now.", actions: [{ kor: "나는 친구가 슬퍼 보일 때 먼저 다가가 이유를 물어볼 것이다.", eng: "I am going to ask my friend why they look sad." }, { kor: "나는 가족들의 생일과 기념일을 꼼꼼히 챙길 것이다.", eng: "I will remember and celebrate my family's birthdays." }, { kor: "나는 말하기 전에 상대방의 기분을 먼저 고려할 것이다.", eng: "I am going to consider other people's feelings before speaking." }] },
+      { id: 115, category: "창의성/지성", kor: "더 상상력이 풍부한", eng: "more imaginative", sentence: "I want to be more imaginative than now.", actions: [{ kor: "나는 구름의 모양을 보며 새로운 이야기를 지어낼 것이다.", eng: "I am going to make up stories looking at cloud shapes." }, { kor: "나는 판타지 소설이나 동화를 읽고 뒷이야기를 상상해 볼 것이다.", eng: "I will read fantasy books and imagine the next stories." }, { kor: "나는 백지에 제약 없이 자유로운 우주 도시를 그려볼 것이다.", eng: "I am going to draw a free space city on a blank paper." }] },
+      { id: 116, category: "창의성/지성", kor: "더 혁신적인", eng: "more innovative", sentence: "I want to be more innovative than now.", actions: [{ kor: "나는 일상생활의 불편한 점을 고칠 아이디어를 메모할 것이다.", eng: "I am going to note ideas to fix daily inconveniences." }, { kor: "나는 고장 난 장난감을 다른 방식으로 새롭게 조립해 볼 것이다.", eng: "I will reassemble broken toys in a new way." }, { kor: "나는 과학 발명 대회에 나갈 나만의 발명품을 기획할 것이다.", eng: "I am going to plan my own invention for a science contest." }] },
+      { id: 117, category: "창의성/지성", kor: "더 많이 아는", eng: "more informed", sentence: "I want to be more informed than now.", actions: [{ kor: "나는 매일 아침 어린이 신문이나 뉴스를 읽을 것이다.", eng: "I am going to read children's newspapers or news every morning." }, { kor: "나는 내가 관심 있는 분야의 백과사전을 찾아볼 것이다.", eng: "I will look up encyclopedias about my interests." }, { kor: "나는 전 세계의 다양한 국가 정보와 문화에 대해 공부할 것이다.", eng: "I am going to study various global cultures and information." }] },
+      { id: 118, category: "창의성/지성", kor: "더 논리적인", eng: "more logical", sentence: "I want to be more logical than now.", actions: [{ kor: "나는 나의 주장을 펼칠 때 분명한 이유 3가지를 말할 것이다.", eng: "I am going to state three clear reasons when I argue." }, { kor: "나는 토론 동아리에 참여하여 조리 있게 말하는 법을 배울 것이다.", eng: "I will join a debate club to learn how to speak logically." }, { kor: "나는 사건의 원인과 결과를 연결 지어 생각하는 연습을 할 것이다.", eng: "I am going to practice linking causes and effects." }] },
+      { id: 119, category: "창의성/지성", kor: "더 분석적인", eng: "more analytical", sentence: "I want to be more analytical than now.", actions: [{ kor: "나는 수학 그래프나 표를 보고 그 의미를 꼼꼼히 해석할 것이다.", eng: "I am going to interpret the meaning of math graphs carefully." }, { kor: "나는 복잡한 문제가 생기면 작은 부분으로 나누어 생각해 볼 것이다.", eng: "I will break complex problems into smaller parts." }, { kor: "나는 책을 읽고 주인공의 행동 동기를 깊게 파악해 볼 것이다.", eng: "I am going to analyze the main character's motives in a book." }] },
+      { id: 120, category: "습관/태도", kor: "더 의욕적인", eng: "more motivated", sentence: "I want to be more motivated than now.", actions: [{ kor: "나는 책상 앞에 나의 롤모델 사진을 붙여둘 것이다.", eng: "I am going to put a picture of my role model on my desk." }, { kor: "나는 목표 달성하면 나 스스로에게 작은 보상을 줄 것이다.", eng: "I will give myself a small reward when I achieve a goal." }, { kor: "나는 매일 아침 거울을 보며 '파이팅!'이라고 크게 외칠 것이다.", eng: "I am going to shout 'Cheer up!' in front of the mirror every morning." }] },
+      { id: 121, category: "습관/태도", kor: "더 끈기 있는", eng: "more persistent", sentence: "I want to be more persistent than now.", actions: [{ kor: "나는 피아노 연주가 어려워도 곡을 끝까지 마스터할 것이다.", eng: "I am going to master a piano piece even if it's difficult." }, { kor: "나는 1000피스 직소 퍼즐을 포기하지 않고 끝까지 맞출 것이다.", eng: "I will finish a 1000-piece jigsaw puzzle without giving up." }, { kor: "나는 운동 중 숨이 차도 정해진 목표 거리까지 달릴 것이다.", eng: "I am going to run to my goal distance even if I'm out of breath." }] },
+      { id: 122, category: "습관/태도", kor: "더 생산적인", eng: "more productive", sentence: "I want to be more productive than now.", actions: [{ kor: "나는 주말에 낭비하는 시간 없이 취미와 공부 계획을 실천할 것이다.", eng: "I am going to execute my weekend plans without wasting time." }, { kor: "나는 스마트폰 사용 시간을 줄이고 그 시간에 독서를 할 것이다.", eng: "I will reduce smartphone time and read books instead." }, { kor: "나는 숙제를 미루지 않고 학교에서 돌아오자마자 마칠 것이다.", eng: "I am going to finish my homework right after school." }] },
+      { id: 123, category: "습관/태도", kor: "더 규율 있는", eng: "more disciplined", sentence: "I want to be more disciplined than now.", actions: [{ kor: "나는 정해진 기상 시간과 취침 시간을 엄격하게 지킬 것이다.", eng: "I am going to strictly keep my wake-up and sleep times." }, { kor: "나는 용돈 기입장을 매일 쓰고 정해진 예산 안에서만 쓸 것이다.", eng: "I will keep an allowance book and spend within a budget." }, { kor: "나는 학교 규칙과 학급의 약속을 누구보다 앞장서서 준수할 것이다.", eng: "I am going to follow school rules and class promises strictly." }] },
+      { id: 124, category: "습관/태도", kor: "더 자립적인", eng: "more independent", sentence: "I want to be more independent than now.", actions: [{ kor: "나는 부모님이 깨워주시기 전에 알람을 듣고 스스로 일어날 것이다.", eng: "I am going to wake up by myself with an alarm." }, { kor: "나는 내 방 청소와 내 옷장 정리를 내 힘으로 완벽히 해낼 것이다.", eng: "I will clean my room and organize my closet by myself." }, { kor: "나는 모르는 문제가 나와도 바로 묻지 않고 혼자 20분간 고민해 볼 것이다.", eng: "I am going to think about difficult problems alone for 20 minutes." }] },
+      { id: 125, category: "리더십/자아", kor: "더 성공적인", eng: "more successful", sentence: "I want to be more successful than now.", actions: [{ kor: "나는 이번 학기 중간평가에서 지난번보다 높은 점수를 받을 것이다.", eng: "I am going to get a higher score on the mid-term test." }, { kor: "나는 내가 참가한 미술 대회에서 입상할 수 있도록 최선을 다할 것이다.", eng: "I will do my best to win a prize in the art contest." }, { kor: "나는 나의 작은 습관들을 모아 결국 큰 꿈을 이루어낼 것이다.", eng: "I am going to achieve my big dream by building small habits." }] },
+      { id: 126, category: "리더십/자아", kor: "더 성취감 있는", eng: "more accomplished", sentence: "I want to be more accomplished than now.", actions: [{ kor: "나는 한 달에 한 번 내가 자랑스러운 일들을 목록으로 적어볼 것이다.", eng: "I am going to list the things I am proud of once a month." }, { kor: "나는 태권도나 수영 등에서 다음 등급(띠)으로 승급할 것이다.", eng: "I will level up to the next belt in Taekwondo or swimming." }, { kor: "나는 어려운 영어 원서 한 권을 끝까지 읽어내고 뿌듯함을 느낄 것이다.", eng: "I am going to finish reading an English book and feel proud." }] },
+      { id: 127, category: "리더십/자아", kor: "더 경험이 많은", eng: "more experienced", sentence: "I want to be more experienced than now.", actions: [{ kor: "나는 방학 동안 부모님과 함께 역사 유적지를 답사해 볼 것이다.", eng: "I am going to visit historical sites with my parents during vacation." }, { kor: "나는 학교에서 열리는 다양한 특별 활동과 동아리를 모두 체험해 볼 것이다.", eng: "I will experience various school activities and clubs." }, { kor: "나는 실패를 두려워하지 않고 무조건 새로운 도전에 부딪혀 볼 것이다.", eng: "I am going to face new challenges without fear of failure." }] },
+      { id: 128, category: "습관/태도", kor: "더 효율적인", eng: "more efficient", sentence: "I want to be more efficient than now.", actions: [{ kor: "나는 공부할 때 타이머를 맞추고 정해진 시간 안에 집중해서 끝낼 것이다.", eng: "I am going to study with a timer and focus efficiently." }, { kor: "나는 외출하기 전에 필요한 준비물을 한 번에 모두 챙겨 동선을 줄일 것이다.", eng: "I will pack all my stuff at once before going out." }, { kor: "나는 가장 중요한 일을 항상 리스트의 제일 첫 번째에 두고 먼저 할 것이다.", eng: "I am going to do the most important task first." }] },
+      { id: 129, category: "관계/인성", kor: "더 이해심 많은", eng: "more understanding", sentence: "I want to be more understanding than now.", actions: [{ kor: "나는 친구가 약속에 늦었을 때 화내기보다 무슨 일이 있었는지 물어볼 것이다.", eng: "I am going to ask what happened instead of getting angry when a friend is late." }, { kor: "나는 나와 의견이 다른 친구의 입장에서도 한 번 더 생각해 볼 것이다.", eng: "I will put myself in a friend's shoes when we disagree." }, { kor: "나는 동생이 실수를 했을 때 혼내지 않고 차분히 타이르며 가르쳐줄 것이다.", eng: "I am going to kindly teach my younger sibling when they make a mistake." }] },
+      { id: 130, category: "성향/감정", kor: "더 어른스러운", eng: "more mature", sentence: "I want to be more mature than now.", actions: [{ kor: "나는 짜증이 나는 상황에서도 떼쓰지 않고 차분하게 내 감정을 말할 것이다.", eng: "I am going to express my feelings calmly without throwing a tantrum." }, { kor: "나는 부모님이 바쁘실 때 투정 부리지 않고 조용히 내 할 일을 할 것이다.", eng: "I will do my chores quietly when my parents are busy." }, { kor: "나는 내 행동의 결과에 대해 변명하지 않고 깨끗하게 책임질 것이다.", eng: "I am going to take responsibility for my actions without excuses." }] },
+      { id: 131, category: "관계/인성", kor: "더 사교적인", eng: "more sociable", sentence: "I want to be more sociable than now.", actions: [{ kor: "나는 학기 초에 모르는 친구들에게 먼저 다가가 이름을 물어볼 것이다.", eng: "I am going to ask for names to new friends first." }, { kor: "나는 반 친구들의 취미를 기억해두었다가 공통된 관심사로 대화를 나눌 것이다.", eng: "I will talk about common interests with my classmates." }, { kor: "나는 학교 축제나 체육대회에서 여러 친구들과 어울려 활발히 참여할 것이다.", eng: "I am going to hang out with friends actively at school festivals." }] },
+      { id: 132, category: "관계/인성", kor: "더 협동적인", eng: "more cooperative", sentence: "I want to be more cooperative than now.", actions: [{ kor: "나는 조별 과제를 할 때 내가 조금 더 힘든 역할을 기꺼이 맡을 것이다.", eng: "I am going to gladly take a harder role in group work." }, { kor: "나는 릴레이 달리기나 피구 같은 팀 스포츠에서 우리 팀을 위해 희생할 것이다.", eng: "I will sacrifice for my team in team sports like dodgeball." }, { kor: "나는 친구들이 교실 청소를 할 때 끝까지 남아 함께 걸레질을 도울 것이다.", eng: "I am going to stay and help my friends mop the classroom." }] },
+      { id: 133, category: "관계/인성", kor: "더 지지해 주는", eng: "more supportive", sentence: "I want to be more supportive than now.", actions: [{ kor: "나는 친구가 발표할 때 눈을 맞추며 환하게 웃어주고 박수를 칠 것이다.", eng: "I am going to smile and clap when my friend presents." }, { kor: "나는 시험을 망쳐 우울해하는 친구에게 따뜻한 위로의 편지를 써줄 것이다.", eng: "I will write a comforting letter to a sad friend." }, { kor: "나는 무언가에 도전하는 가족들에게 '할 수 있어!'라고 매일 응원할 것이다.", eng: "I am going to cheer on my family saying 'You can do it!'" }] },
+      { id: 134, category: "관계/인성", kor: "더 믿음직한", eng: "more dependable", sentence: "I want to be more dependable than now.", actions: [{ kor: "나는 선생님께서 맡겨주신 학급의 심부름이나 역할을 완벽히 해낼 것이다.", eng: "I am going to perfectly do the errands given by the teacher." }, { kor: "나는 부모님이 나에게 집안일을 부탁하시면 잊지 않고 꼭 완료할 것이다.", eng: "I will completely finish chores when my parents ask." }, { 단어: "나는 친구와 한 작은 약속이라도 캘린더에 적어두고 무조건 지킬 것이다.", eng: "I am going to keep even small promises with my friends." }] },
+      { id: 135, category: "관계/인성", kor: "더 신뢰할 수 있는", eng: "more trustworthy", sentence: "I want to be more trustworthy than now.", actions: [{ kor: "나는 친구가 나에게만 몰래 말해준 비밀을 절대 다른 사람에게 누설하지 않을 것이다.", eng: "I am going to keep my friend's secrets safely." }, { kor: "나는 어떤 상황에서도 거짓말을 하지 않고 항상 진실만을 말하는 사람이 될 것이다.", eng: "I will always tell the truth in any situation." }, { kor: "나는 잃어버린 남의 물건이나 돈을 발견하면 즉시 주인을 찾아줄 것이다.", eng: "I am going to return lost items to their owners immediately." }] },
+      { id: 136, category: "리더십/자아", kor: "더 영향력 있는", eng: "more influential", sentence: "I want to be more influential than now.", actions: [{ kor: "나는 반 친구들이 좋은 행동을 하도록 내가 먼저 쓰레기를 줍는 모범을 보일 것이다.", eng: "I am going to lead by example by picking up trash." }, { kor: "나는 학급 회의에서 모두가 공감할 수 있는 좋은 아이디어를 발표할 것이다.", eng: "I will share good ideas that everyone can agree with in class meetings." }, { kor: "나는 SNS나 블로그에 또래 친구들에게 도움이 되는 유익한 정보를 올릴 것이다.", eng: "I am going to post helpful information on my blog for friends." }] },
+      { id: 137, category: "리더십/자아", kor: "더 설득력 있는", eng: "more persuasive", sentence: "I want to be more persuasive than now.", actions: [{ kor: "나는 부모님께 무언가를 부탁할 때 타당한 이유와 계획서를 작성해서 보여드릴 것이다.", eng: "I am going to show my parents a plan with valid reasons when I ask for something." }, { kor: "나는 친구와 의견이 충돌할 때 목소리를 높이지 않고 논리적인 근거로 대화할 것이다.", eng: "I will talk logically instead of raising my voice." }, { kor: "나는 학교 토론회에서 객관적인 통계 자료를 활용하여 나의 주장을 멋지게 증명할 것이다.", eng: "I am going to prove my point using objective statistics in a debate." }] },
+      { id: 138, category: "관계/인성", kor: "더 소통을 잘하는", eng: "more communicative", sentence: "I want to be more communicative than now.", actions: [{ kor: "나는 가족들과 식사할 때 스마트폰을 보지 않고 눈을 맞추며 오늘 있었던 일을 나눌 것이다.", eng: "I am going to share my day with my family without looking at my phone." }, { kor: "나는 친구의 말을 중간에 절대 끊지 않고 끝까지 경청한 후에 나의 의견을 말할 것이다.", eng: "I will listen to my friend completely before speaking." }, { kor: "나는 문자나 톡을 할 때 오해가 생기지 않도록 나의 감정을 솔직하고 친절하게 표현할 것이다.", eng: "I am going to express my feelings kindly and honestly in texts." }] },
+      { id: 139, category: "관계/인성", kor: "더 협력적인", eng: "more collaborative", sentence: "I want to be more collaborative than now.", actions: [{ kor: "나는 모둠 활동 시 내 고집만 피우지 않고 모두의 의견을 조율하여 하나로 모을 것이다.", eng: "I am going to coordinate everyone's opinions in group work." }, { kor: "나는 미술 시간에 친구들과 함께 그리는 대형 협동화를 그릴 때 배경 칠하기를 돕겠다.", eng: "I will help paint the background in a collaborative art project." }, { kor: "나는 잘하는 과목은 친구에게 알려주고, 부족한 과목은 친구에게 배우며 서로 성장할 것이다.", eng: "I am going to teach and learn from my friends together." }] },
+      { id: 140, category: "습관/태도", kor: "더 친환경적인", eng: "more eco-friendly", sentence: "I want to be more eco-friendly than now.", actions: [{ kor: "나는 양치질을 할 때 물을 틀어놓지 않고 반드시 개인 양치컵을 사용할 것이다.", eng: "I am going to use a cup when brushing my teeth." }, { kor: "나는 일회용 플라스틱 컵이나 빨대 대신 내가 아끼는 귀여운 텀블러를 매일 들고 다닐 것이다.", eng: "I will carry my tumbler instead of plastic cups." }, { kor: "나는 빈 방의 불을 끄고 분리수거를 철저히 하여 지구를 지키는 환경 지킴이가 될 것이다.", eng: "I am going to turn off lights and recycle to protect the Earth." }] },
+      { id: 142, category: "성향/감정", kor: "더 주의 깊은", eng: "more mindful", sentence: "I want to be more mindful than now.", actions: [{ kor: "나는 밥을 먹을 때 TV를 끄고 음식의 맛과 향에 온전히 집중하며 천천히 식사할 것이다.", eng: "I am going to focus on the taste and smell of food." }, { kor: "나는 화가 날 때 바로 반응하지 않고 눈을 감은 채 마음속으로 1부터 5까지 천천히 셀 것이다.", eng: "I will close my eyes and count to five when I'm angry." }, { kor: "나는 매일 잠들기 전 5분 동안 명상을 하며 하루 동안 느꼈던 내 감정들을 가만히 되돌아볼 것이다.", eng: "I am going to meditate for 5 minutes before bed." }] },
+      { id: 143, category: "관계/인성", kor: "더 관대한", eng: "more generous", sentence: "I want to be more generous than now.", actions: [{ kor: "나는 내가 가진 맛있는 간식이나 예쁜 학용품을 주위 친구들에게 아낌없이 나누어 줄 것이다.", eng: "I am going to share my snacks and school supplies." }, { kor: "나는 동생이 내 장난감을 실수로 망가뜨려도 크게 화내지 않고 너그러운 마음으로 용서해 줄 것이다.", eng: "I will forgive my younger sibling generously." }, { kor: "나는 나의 소중한 용돈 중 일부를 모아 매달 어려운 이웃을 돕는 기부 단체에 후원할 것이다.", eng: "I am going to donate a part of my pocket money to charity." }] },
+      { id: 144, category: "성향/감정", kor: "더 감사하는", eng: "more grateful", sentence: "I want to be more grateful than now.", actions: [{ kor: "나는 매일 밤 잠자리에 들기 전 예쁜 수첩에 오늘 하루 감사했던 일 3가지를 정성껏 적을 것이다.", eng: "I am going to write three thankful things in my diary." }, { kor: "나는 부모님이 맛있는 저녁 식사를 차려주셨을 때 '감사히 잘 먹겠습니다!'라고 밝게 인사할 것이다.", eng: "I will say 'Thank you for the meal' to my parents." }, { kor: "나는 나를 도와준 친구나 선생님께 작은 사탕과 함께 고마운 마음이 담긴 포스트잇을 전달할 것이다.", eng: "I am going to give a thank-you note to my friends." }] },
+      { id: 145, category: "관계/인성", kor: "더 동정심 많은", eng: "more compassionate", sentence: "I want to be more compassionate than now.", actions: [{ kor: "나는 무거운 짐을 들고 계신 할머니나 할아버지를 뵈면 지체 없이 달려가 짐을 대신 들어드릴 것이다.", eng: "I am going to help old people carrying heavy bags." }, { kor: "나는 비 오는 날 우산이 없어 뛰어가려는 친구에게 내 우산을 씌워주고 집까지 함께 걸어갈 것이다.", eng: "I will share my umbrella with a friend in the rain." }, { kor: "나는 길을 잃은 강아지나 다친 길고양이를 발견하면 안전하게 돕거나 보호소에 연락해 줄 것이다.", eng: "I am going to help stray animals in need safely." }] },
+      { id: 146, category: "습관/태도", kor: "더 인지하는", eng: "more aware", sentence: "I want to be more aware than now.", actions: [{ kor: "나는 복도를 걸을 때 스마트폰을 보지 않고 내 주변 사람이나 위험 요소가 없는지 살피며 걸을 것이다.", eng: "I am going to look around without using my smartphone while walking." }, { kor: "나는 뉴스에서 나오는 기후 위기 문제의 심각성을 깨닫고 내가 할 수 있는 환경 보호 활동을 찾을 것이다.", eng: "I will find ways to protect the environment aware of the climate crisis." }, { kor: "나는 친구들과 대화할 때 내 말이 상대방에게 상처가 되지 않는지 내 말투와 표정을 스스로 점검할 것이다.", eng: "I am going to check my tone and expression when I talk." }] },
+      { id: 147, category: "습관/태도", kor: "더 지속가능한", eng: "more sustainable", sentence: "I want to be more sustainable than now.", actions: [{ kor: "나는 쓸데없는 물건을 사지 않고 꼭 필요한 물건만 구입하여 쓰레기를 줄이는 생활을 실천할 것이다.", eng: "I am going to buy only what I need to reduce waste." }, { kor: "나는 망가진 학용품이나 옷을 바로 버리지 않고 테이프로 붙이거나 수선하여 한 번 더 사용할 것이다.", eng: "I will repair broken items instead of throwing them away." }, { kor: "나는 가까운 거리는 차를 타지 않고 자전거를 타거나 걸어 다니며 탄소 발자국을 줄일 것이다.", eng: "I am going to walk or ride a bike for short distances." }] },
+      { id: 148, category: "리더십/자아", kor: "더 부유한", eng: "richer", sentence: "I want to be richer than now.", actions: [{ kor: "나는 경제 관념을 기르기 위해 어린이 경제 신문이나 관련 도서를 한 달에 한 권씩 꾸준히 읽을 것이다.", eng: "I am going to read children's economic books." }, { kor: "나는 부모님께 받는 용돈의 50%는 무조건 예쁜 돼지 저금통이나 은행 통장에 차곡차곡 저축할 것이다.", eng: "I will save 50% of my allowance in my bank account." }, { kor: "나는 나중에 훌륭한 창업가가 되기 위해 번뜩이는 사업 아이템을 노트에 스케치하고 계획해 볼 것이다.", eng: "I am going to sketch business ideas in my notebook." }] },
+      { id: 149, category: "리더십/자아", kor: "더 재산이 많은", eng: "wealthier", sentence: "I want to be wealthier than now.", actions: [{ kor: "나는 어릴 때부터 금융 지식을 쌓기 위해 유튜브에서 쉽고 재미있는 경제 교육 영상을 시청할 것이다.", eng: "I am going to watch easy economic videos on YouTube." }, { kor: "나는 충동구매를 막기 위해 마트에 가기 전 반드시 사야 할 물건의 목록을 종이에 적어서 갈 것이다.", eng: "I will write a shopping list before going to the mart." }, { kor: "나는 내가 가진 물건들을 소중히 다루어 오래오래 사용함으로써 쓸데없는 낭비를 줄여나갈 것이다.", eng: "I am going to take good care of my belongings." }] },
+      { id: 150, category: "리더십/자아", kor: "더 유명한", eng: "more famous", sentence: "I want to be more famous than now.", actions: [{ kor: "나는 멋진 아이돌이나 크리에이터가 되기 위해 거울 앞에서 나의 장기인 춤과 노래를 매일 연습할 것이다.", eng: "I am going to practice dancing and singing every day." }, { kor: "나는 교내 장기자랑 대회나 발표회에 부끄러워하지 않고 적극적으로 지원하여 나의 끼를 마음껏 펼칠 것이다.", eng: "I will actively apply for school talent shows." }, { kor: "나는 나의 멋진 재능이나 그림, 요리 등을 영상으로 예쁘게 찍어 학생 유튜브 채널에 꾸준히 업로드할 것이다.", eng: "I am going to upload videos of my talents on YouTube." }] },
+      { id: 151, category: "리더십/자아", kor: "더 존경받는", eng: "more respected", sentence: "I want to be more respected than now.", actions: [{ kor: "나는 나이가 어린 동생들이나 후배들에게 윽박지르지 않고 친절하고 부드러운 말투로 대할 것이다.", eng: "I am going to speak kindly to younger students." }, { kor: "나는 아무도 보지 않는 곳에서도 휴지를 줍거나 규칙을 지키는 등 바르고 양심적인 행동을 할 것이다.", eng: "I will do the right things even when no one is watching." }, { kor: "나는 나에게 주어진 과제나 역할을 핑계 대지 않고 완벽하게 끝마쳐 사람들에게 신뢰감을 줄 것이다.", eng: "I am going to finish my tasks perfectly to build trust." }] },
+      { id: 152, category: "리더십/자아", kor: "더 전문적인", eng: "more professional", sentence: "I want to be more professional than now.", actions: [{ kor: "나는 나의 장래 희망인 프로그래머가 되기 위해 매주 주말마다 블록 코딩과 스크래치 강의를 들을 것이다.", eng: "I am going to take coding classes every weekend." }, { kor: "나는 영어 말하기 실력을 전문가처럼 높이기 위해 좋아하는 디즈니 영화를 자막 없이 보며 따라 말할 것이다.", eng: "I will shadow Disney movies without subtitles." }, { kor: "나는 내가 관심 있는 우주 과학 분야의 어린이 잡지를 정기 구독하여 남들보다 깊이 있는 지식을 쌓을 것이다.", eng: "I am going to read space science magazines deeply." }] },
+      { id: 153, category: "성향/감정", 단어: "더 충만한", eng: "more fulfilled", sentence: "I want to be more fulfilled than now.", actions: [{ kor: "나는 주말 하루쯤은 학원 숙제에서 벗어나 오롯이 내가 제일 좋아하는 종이접기나 그림 그리기에 푹 빠져볼 것이다.", eng: "I am going to immerse myself in my favorite hobbies." }, { kor: "나는 나와 다른 사람을 비교하며 우울해하지 않고, 어제의 나보다 한 뼘 더 성장한 오늘의 나를 칭찬할 것이다.", eng: "I will praise myself for growing rather than comparing." }, { kor: "나는 매일 밤 잠들기 전 '오늘 하루도 정말 후회 없이 꽉 차게 잘 보냈다!'라고 스스로에게 속삭여 줄 것이다.", eng: "I am going to tell myself 'I lived fully today!'" }] }
+    ];
+
+    // 귀여운 이모지 매핑 함수
+    function getEmojiForGoal(kor) {
+      if(!kor) return "🌱";
+      if(kor.includes("건강") || kor.includes("탄탄")) return "🍎";
+      if(kor.includes("튼튼") || kor.includes("힘센") || kor.includes("듬직") || kor.includes("체격")) return "💪";
+      if(kor.includes("창의") || kor.includes("상상") || kor.includes("혁신") || kor.includes("솜씨")) return "🎨";
+      if(kor.includes("지혜") || kor.includes("박식") || kor.includes("똑똑") || kor.includes("능력") || kor.includes("유능") || kor.includes("영리") || kor.includes("호기심") || kor.includes("논리") || kor.includes("분석") || kor.includes("아는")) return "🦉";
+      if(kor.includes("멋진") || kor.includes("맵시") || kor.includes("유명")) return "😎";
+      if(kor.includes("아름") || kor.includes("예쁜")) return "🌸";
+      if(kor.includes("친절") || kor.includes("친근") || kor.includes("다정") || kor.includes("이해심") || kor.includes("사려") || kor.includes("동정심")) return "💖";
+      if(kor.includes("정돈") || kor.includes("조직") || kor.includes("생산") || kor.includes("효율") || kor.includes("규율")) return "🧹";
+      if(kor.includes("빠른") || kor.includes("날렵") || kor.includes("민첩") || kor.includes("활기")) return "⚡";
+      if(kor.includes("용감") || kor.includes("운동")) return "🦁";
+      if(kor.includes("자신감") || kor.includes("성공") || kor.includes("성취") || kor.includes("존경") || kor.includes("영향력")) return "✨";
+      if(kor.includes("행복") || kor.includes("쾌활") || kor.includes("웃음") || kor.includes("충만") || kor.includes("감사")) return "🥰";
+      if(kor.includes("부지런") || kor.includes("성실") || kor.includes("끈기") || kor.includes("의욕")) return "🐝";
+      if(kor.includes("참을성") || kor.includes("침착") || kor.includes("주의") || kor.includes("어른")) return "🧘";
+      if(kor.includes("자제심")) return "🛑";
+      if(kor.includes("날씬") || kor.includes("유연") || kor.includes("균형")) return "💃";
+      if(kor.includes("키가 큰")) return "🦒";
+      if(kor.includes("유머")) return "🤣";
+      if(kor.includes("인기") || kor.includes("사교") || kor.includes("소통")) return "🌟";
+      if(kor.includes("의지") || kor.includes("결단") || kor.includes("자립") || kor.includes("설득")) return "🔥";
+      if(kor.includes("정직") || kor.includes("믿음직") || kor.includes("신뢰")) return "🕊️";
+      if(kor.includes("정중") || kor.includes("존중")) return "🙇";
+      if(kor.includes("책임감") || kor.includes("경험") || kor.includes("전문")) return "⚓";
+      if(kor.includes("적극") || kor.includes("협동") || kor.includes("협력")) return "🙋‍♀️";
+      if(kor.includes("사랑") || kor.includes("애정") || kor.includes("지지") || kor.includes("관대")) return "💕";
+      if(kor.includes("관심") || kor.includes("배려") || kor.includes("의식") || kor.includes("인지")) return "👀";
+      if(kor.includes("도전") || kor.includes("진취")) return "🚀";
+      if(kor.includes("나은")) return "📈";
+      if(kor.includes("헌신") || kor.includes("봉사") || kor.includes("이타") || kor.includes("친환경") || kor.includes("지속가능")) return "🌱";
+      if(kor.includes("열린 마음")) return "👐";
+      if(kor.includes("솔선수범") || kor.includes("리드")) return "🚩";
+      if(kor.includes("집중")) return "🔍";
+      if(kor.includes("긍정")) return "☀️";
+      if(kor.includes("여유") || kor.includes("자유")) return "🎈";
+      if(kor.includes("부유") || kor.includes("재산")) return "💎";
+      return "🌱";
+    }
+
+    function getEmojiForCategory(cat) {
+      if(!cat) return "📌";
+      if(cat.includes("건강")) return "🏃‍♀️";
+      if(cat.includes("창의")) return "💡";
+      if(cat.includes("외모")) return "👗";
+      if(cat.includes("관계")) return "🤝";
+      if(cat.includes("습관")) return "⏰";
+      if(cat.includes("성향")) return "🌈";
+      if(cat.includes("리더십")) return "👑";
+      return "📌";
+    }
+
+    // 상태 관리 변수들
+    let selectedGoal = null;
+    let activeCategory = "전체";
+    let searchQuery = "";
+
+    // DOM 참조 요소들
+    const goalsGrid = document.getElementById('goalsGrid');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const searchInput = document.getElementById('searchInput');
+    
+    const actionPlaceholder = document.getElementById('actionPlaceholder');
+    const actionActiveContent = document.getElementById('actionActiveContent');
+    const selectedCategorySpan = document.getElementById('selectedCategory');
+    const selectedGoalKorH3 = document.getElementById('selectedGoalKor');
+    const selectedGoalEngSpan = document.getElementById('selectedGoalEng');
+    const selectedGoalEmoji = document.getElementById('selectedGoalEmoji');
+    const actionsListDiv = document.getElementById('actionsList');
+    const copyCardBtn = document.getElementById('copyCardBtn');
+
+    // 카테고리 구성 자동 분석 및 필터 버튼 삽입
+    const categories = ["전체", ...new Set(GOAL_DATABASE.map(item => item.category))];
+
+    function initCategoryFilters() {
+      categoryFilters.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        const isAll = cat === "전체";
+        const catEmoji = isAll ? "🌌" : getEmojiForCategory(cat);
+        
+        btn.className = `px-4 py-2 rounded-full text-sm font-bold border-2 transition-all transform active:scale-95 shadow-sm font-cute ${
+          activeCategory === cat 
+            ? 'bg-pink-400 border-pink-400 text-white shadow-md scale-105' 
+            : 'bg-white dark:bg-slate-800 border-pink-100 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-slate-700'
+        }`;
+        btn.innerHTML = `<span class="mr-1">${catEmoji}</span> ${cat}`;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          initCategoryFilters();
+          renderGoals();
+        });
+        categoryFilters.appendChild(btn);
+      });
+    }
+
+    // 1단계: Goal 플래시카드 리스트 렌더링
+    function renderGoals() {
+      goalsGrid.innerHTML = '';
+      
+      const filtered = GOAL_DATABASE.filter(item => {
+        const matchCategory = activeCategory === "전체" || item.category === activeCategory;
+        const targetKor = item.kor || item.단어 || ""; // 데이터에 '단어' 키 예외 처리용
+        const matchSearch = targetKor.includes(searchQuery) || 
+                            item.eng.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                            item.category.includes(searchQuery);
+        return matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        goalsGrid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-pink-400 dark:text-slate-500 font-cute text-lg flex flex-col items-center justify-center animate-float">
+            <span class="text-4xl mb-3">🥺</span>
+            앗, 일치하는 단어가 없어요.<br>다른 단어를 찾아볼까요?
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isSelected = selectedGoal && selectedGoal.id === item.id;
+        const itemKor = item.kor || item.단어 || ""; 
+        const emoji = getEmojiForGoal(itemKor);
+        
+        const cardContainer = document.createElement('div');
+        cardContainer.className = `flip-container w-full min-h-[140px] rounded-[1.5rem]`;
+        
+        cardContainer.innerHTML = `
+          <div class="flip-inner h-full rounded-[1.5rem] ${isSelected ? 'flipped shadow-xl ring-4 ring-pink-300 ring-offset-2 dark:ring-offset-slate-900' : 'shadow-sm hover:shadow-md'}">
+            <!-- Front (한글) -->
+            <div class="flip-front bg-white dark:bg-slate-800 border-2 ${isSelected ? 'border-pink-400' : 'border-pink-100 dark:border-slate-700'} p-4 rounded-[1.5rem] flex flex-col justify-center items-center relative hover:border-pink-300 dark:hover:border-pink-500 hover:-translate-y-1 transition-all">
+              <span class="absolute top-3 left-3 text-[10px] font-bold px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300">${item.category.split('/')[0]}</span>
+              
+              <div class="text-4xl mb-2 mt-4 drop-shadow-md transform group-hover:scale-110 transition-transform">${emoji}</div>
+              <h3 class="font-extrabold text-base tracking-tight text-slate-800 dark:text-slate-100 font-cute">${itemKor}</h3>
+              
+              <div class="absolute bottom-3 right-3 text-pink-300 dark:text-slate-500 bg-pink-50 dark:bg-slate-700 p-1.5 rounded-full">
+                <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+              </div>
+            </div>
+            
+            <!-- Back (영어) -->
+            <div class="flip-back bg-gradient-to-br from-pink-400 to-rose-400 border-2 border-pink-400 p-4 rounded-[1.5rem] flex flex-col justify-center items-center text-center relative shadow-pink-200 dark:shadow-none overflow-hidden">
+              <div class="absolute top-0 right-0 w-16 h-16 bg-white/20 rounded-full blur-xl"></div>
+              
+              <div class="text-2xl mb-1 drop-shadow-sm">${emoji}</div>
+              <p class="font-mono text-lg font-black text-white break-words leading-tight tracking-tight">${item.eng}</p>
+              <p class="text-xs font-cute text-pink-100 mt-1.5 bg-black/10 px-3 py-1 rounded-full">${itemKor}</p>
+              
+              <div class="absolute bottom-3 right-3 bg-white/20 backdrop-blur-sm p-1.5 rounded-full text-white">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // 카드 클릭 이벤트
+        cardContainer.addEventListener('click', () => {
+          selectGoal(item);
+          speakText(item.eng); 
+        });
+
+        goalsGrid.appendChild(cardContainer);
+      });
+
+      lucide.createIcons();
+    }
+
+    // 특정 Goal을 선택했을 때 우측 패널 내용 채우기
+    function selectGoal(item) {
+      selectedGoal = item;
+      const itemKor = item.kor || item.단어 || "";
+      const emoji = getEmojiForGoal(itemKor);
+      
+      // 왼쪽 카드 뒤집기 상태 반영
+      renderGoals();
+
+      // Placeholder 숨기고 실제 내용 표시
+      actionPlaceholder.classList.add('hidden');
+      actionActiveContent.classList.remove('hidden');
+
+      // 텍스트 및 이모지 매핑
+      selectedCategorySpan.textContent = item.category;
+      selectedGoalKorH3.textContent = itemKor;
+      selectedGoalEngSpan.textContent = item.eng;
+      selectedGoalEmoji.textContent = emoji;
+      document.getElementById('selectedGoalFullSentence').textContent = item.sentence;
+
+      // 새 목표 선택 시 상단 목표 카드 뒤집힘 상태 초기화
+      const goalCardInner = document.getElementById('goalSummaryCard').querySelector('.flip-inner');
+      goalCardInner.classList.remove('flipped');
+
+      // 2단계: 실천 계획(Action) 플래시카드 렌더링
+      actionsListDiv.innerHTML = '';
+      item.actions.forEach((act, idx) => {
+        const actDiv = document.createElement('div');
+        actDiv.className = "flip-container w-full min-h-[75px]";
+        
+        actDiv.innerHTML = `
+          <div class="flip-inner h-full rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+            <!-- Front (한글 행동) -->
+            <div class="flip-front bg-white dark:bg-slate-800 p-4 rounded-2xl flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-700/80 transition-colors cursor-pointer group border-l-4 border-pink-400">
+              <div class="flex-1 pr-3 flex items-start gap-3">
+                <div class="mt-0.5 bg-pink-100 text-pink-600 dark:bg-pink-900/50 dark:text-pink-300 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-sm">${idx + 1}</div>
+                <p class="text-sm font-bold text-slate-700 dark:text-slate-200 break-keep leading-snug pt-0.5">${act.kor}</p>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <i data-lucide="arrow-right-left" class="w-4 h-4 text-pink-400"></i>
+              </div>
+            </div>
+
+            <!-- Back (영어 행동) -->
+            <div class="flip-back bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/40 dark:to-teal-900/40 p-4 rounded-2xl flex items-center justify-between border-2 border-emerald-300 dark:border-emerald-600 cursor-pointer shadow-sm">
+              <div class="flex-1 pr-3 flex items-start gap-3">
+                <div class="mt-0.5 bg-emerald-200 text-emerald-800 dark:bg-emerald-800 dark:text-emerald-200 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-sm">E</div>
+                <p class="text-[15px] font-black text-emerald-800 dark:text-emerald-100 font-mono break-words leading-snug pt-0.5">${act.eng}</p>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="volume-2" class="w-5 h-5 text-white"></i>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Action 카드 클릭 시 뒤집히며 영어 발음 재생
+        actDiv.addEventListener('click', function() {
+          const inner = this.querySelector('.flip-inner');
+          const isFlipped = inner.classList.contains('flipped');
+          
+          if (!isFlipped) {
+            inner.classList.add('flipped');
+            speakText(act.eng);
+          } else {
+            inner.classList.remove('flipped');
+            window.speechSynthesis.cancel(); // 다시 한글면으로 돌리면 음성 정지
+          }
+        });
+
+        actionsListDiv.appendChild(actDiv);
+      });
+
+      lucide.createIcons();
+    }
+
+    // TTS 발음 실행 함수
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showSoundIndicator("⚠️ 기기 환경이 영어 음성 지원을 제공하지 않습니다.", 3000);
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US'; 
+      utterance.rate = 0.9;     
+      utterance.pitch = 1.1; // 아기자기함을 위해 톤을 아주 살짝 높임
+
+      const voices = window.speechSynthesis.getVoices();
+      const engVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Natural')));
+      
+      if (engVoice) {
+        utterance.voice = engVoice;
+      }
+
+      utterance.onstart = () => {
+        showSoundIndicator(`🔊 "${text}"`, 2500);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 우측 패널 상단: 전체 목표 문장 듣기 버튼 용 (카드 뒤집기 연동)
+    function playGoalTTS(e) {
+      if (e) e.stopPropagation();
+      if (selectedGoal) {
+        const inner = document.getElementById('goalSummaryCard').querySelector('.flip-inner');
+        inner.classList.add('flipped');
+        speakText(selectedGoal.sentence);
+      }
+    }
+
+    // 목표 카드 뒷면 클릭 시 다시 앞면으로 돌리고 발음 정지
+    function flipGoalCardBack(e) {
+      if (e) e.stopPropagation();
+      const inner = document.getElementById('goalSummaryCard').querySelector('.flip-inner');
+      inner.classList.remove('flipped');
+      window.speechSynthesis.cancel();
+    }
+
+    // 소리 재생 상태 표시창 제어
+    const soundIndicator = document.getElementById('soundIndicator');
+    const soundText = document.getElementById('soundText');
+    let indicatorTimeout = null;
+
+    function showSoundIndicator(msg, duration = 2000) {
+      soundText.textContent = msg;
+      soundIndicator.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      
+      if (indicatorTimeout) clearTimeout(indicatorTimeout);
+      indicatorTimeout = setTimeout(() => {
+        soundIndicator.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, duration);
+    }
+
+    // 검색 제어
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderGoals();
+    });
+
+    // 다짐 전체 복사
+    copyCardBtn.addEventListener('click', () => {
+      if (!selectedGoal) return;
+
+      const itemKor = selectedGoal.kor || selectedGoal.단어 || "";
+      const emoji = getEmojiForGoal(itemKor);
+      let clipText = `✨ [내가 바라는 나 : My Future Self Plan] ✨\n\n`;
+      clipText += `🎯 목표(Goal):\n I want to be ${selectedGoal.eng} than now.\n (${emoji} 나는 지금보다 ${itemKor} 사람이 되고 싶어.)\n\n`;
+      clipText += `📝 실천 행동(Actions):\n`;
+      selectedGoal.actions.forEach((act, idx) => {
+        clipText += ` ${idx + 1}️⃣   ${act.eng}\n       (${act.kor})\n`;
+      });
+      clipText += `\n💖 You can do it! 💖`;
+
+      const el = document.createElement('textarea');
+      el.value = clipText;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      showSoundIndicator("📋 다짐 문장이 예쁘게 복사되었어요!", 2500);
+    });
+
+    // 화면 다크모드/라이트모드 수동 토글
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      updateThemeIcons();
+    });
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeIcons();
+      initCategoryFilters();
+      renderGoals();
+      
+      if ('speechSynthesis' in window) {
+        // 음성 목록 미리 로드
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
